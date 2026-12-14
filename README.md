@@ -2,6 +2,10 @@
 
 A personal site built with React, TypeScript, Tailwind CSS and Framer Motion. Explore the project gallery, open a project for details, or use the contact panel.
 
+[Open live demo](https://yuvvalhushcoder.github.io/Portfolio/)
+
+![Portfolio preview](https://github.com/user-attachments/assets/923dfab9-72aa-4ebd-a586-452308cc2566)
+
 ## Run locally
 
 ```sh
