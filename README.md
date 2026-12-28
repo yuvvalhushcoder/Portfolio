@@ -22,7 +22,7 @@ The deployed homepage is defined in [index.html](index.html). CSS grid adapts th
 | Project | Problem and approach | Evidence |
 | --- | --- | --- |
 | Grind Arena | Coding progress scattered across platforms. Co-developed a dashboard with verification checks and improved the mobile experience after tester feedback. | [Public demo](https://grindarena.vercel.app/u/demo) |
-| GitQuest | Beginners need a safe way to practise Git. Combines a simulated terminal with a visual commit graph. | [Play](https://gitquest-three.vercel.app/) · [Code](https://github.com/yuvvalhushcoder/gitquest) |
+| GitQuest | Beginners need a safe way to practise Git. Combines a simulated terminal with a visual commit graph. | [Play](https://gitquest-three.vercel.app/) |
 | RepoMind | Unfamiliar repositories are hard to navigate. Combines a file tree, architecture map and AI-assisted explanations. | [Demo](https://repomind-gamma.vercel.app/) |
 
 ## Manual verification
