@@ -1,41 +1,28 @@
-# Yuvval Bhasin · Frontend portfolio
+# Yuvval Bhasin — developer portfolio
 
-A responsive portfolio for my frontend development work, built with HTML, CSS and JavaScript. It showcases Grind Arena, GitQuest, RepoMind and selected merged contributions.
+A responsive React, TypeScript and Vite portfolio. The GitQuest preview is an interactive, local simulation. Project illustrations are interface schematics.
 
-[Live portfolio](https://yuvval-portfolio.vercel.app/) · [GitHub profile](https://github.com/yuvvalhushcoder) · [LinkedIn](https://www.linkedin.com/in/yuvvalbhasin/)
-
-## Run locally
+## Local development
 
 ```sh
 npm ci
 npm run dev
 ```
 
-For production, run `npm run build` and `npm run preview`.
+## Verification
 
-## How the current site works
+```sh
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run preview
+```
 
-The deployed homepage is defined in [index.html](index.html). CSS grid adapts the project layout to narrower screens. The GitQuest-inspired demo uses an SVG commit graph and JavaScript to toggle between an unmerged branch and a merge commit. The accessible live status explains each state. No backend or real repository is needed. Earlier React/TypeScript source remains in `src/` for reference.
+The content test renders the app without a browser. For a full Chromium viewport and keyboard check, install Playwright and its Chromium browser locally, build, then run `node scripts/browser-check.cjs`. Set `PLAYWRIGHT_MODULE` or `CHROMIUM_PATH` to use an existing installation. Set `SCREENSHOT_DIR` to capture screenshots. The browser check serves the built files through request interception and does not need a listening port.
 
-## Selected project case studies
+An optional DOM interaction check runs with `node scripts/dom-check.cjs` when jsdom is installed. `JSDOM_MODULE` can point to an existing jsdom installation.
 
-| Project | Problem and approach | Evidence |
-| --- | --- | --- |
-| Grind Arena | Coding progress scattered across platforms. Co-developed a dashboard with verification checks and improved the mobile experience after tester feedback. | [Public demo](https://grindarena.vercel.app/u/demo) |
-| GitQuest | Beginners need a safe way to practise Git. Combines a simulated terminal with a visual commit graph. | [Play](https://gitquest-three.vercel.app/) |
-| RepoMind | Unfamiliar repositories are hard to navigate. Combines a file tree, architecture map and AI-assisted explanations. | [Demo](https://repomind-gamma.vercel.app/) |
+## Content
 
-## Manual verification
-
-1. Open the live page, activate **git merge feature**, then select **Reset demo**. The visible graph and status should update both times.
-2. Navigate to Projects, Open source and Contact using the header links.
-3. Check the layout at 320, 390, 1024 and 1440 pixels. The page should not scroll horizontally.
-4. Open each project link and confirm that it leads to the relevant demo or source.
-
-The merge/reset interaction and these four viewport widths were checked on the deployed portfolio.
-
-## Open-source contributions
-
-- [Musical Match Saga #714](https://github.com/hannahro15/Musical-Match-Saga/pull/714): fixed mobile overflow caused by long storage keys; checked at 320px and ran 786 tests.
-- [Primordial #33](https://github.com/kroy3/primordial-app/pull/33): improved readability of the JavaScript-disabled fallback.
-- [Stopdeck #8](https://github.com/tohar241/stopdeck/pull/8): documented a responsive gradient banner using CSS clamp().
+Project content is in `src/data/projects.ts`. Background, skills and verified contribution links are in `src/App.tsx`. The contact section links to LinkedIn and GitHub. There is no message delivery backend.
