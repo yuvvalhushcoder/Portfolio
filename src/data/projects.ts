@@ -1,58 +1,50 @@
-export interface ProjectItem {
-  number: string;
-  category: 'Client' | 'Personal';
+export type ProjectKind = 'grind' | 'git' | 'repo' | 'intern';
+
+export interface Project {
+  id: ProjectKind;
   name: string;
-  summary: string;
-  deliverables: string[];
-  year: string;
-  col1Images: [string, string];
-  col2Image: string;
+  category: string;
+  description: string;
+  contribution: string;
+  stack: string[];
+  demo: string;
 }
 
-export const PROJECTS: ProjectItem[] = [
+export const projects: Project[] = [
   {
-    number: '01',
-    category: 'Client',
-    name: 'Nextlevel Studio',
-    summary:
-      'Complete 3D art direction, lighting studies, and interactive web visuals built for a forward-looking creative studio launch.',
-    deliverables: ['3D Art Direction', 'Custom Shaders', 'Interactive Web UI'],
-    year: '2026',
-    col1Images: [
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85',
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85',
-    ],
-    col2Image:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85',
+    id: 'grind',
+    name: 'Grind Arena',
+    category: 'Coding dashboard',
+    description: 'A shareable coding profile that brings practice across platforms into one view.',
+    contribution: 'As co-founder, I helped verify solves against linked LeetCode and GeeksforGeeks accounts and improved the mobile layout.',
+    stack: ['TypeScript', 'Playwright'],
+    demo: 'https://grindarena.vercel.app/u/demo',
   },
   {
-    number: '02',
-    category: 'Personal',
-    name: 'Aura Brand Identity',
-    summary:
-      'An exploratory tactile brand system pairing sculptural glass forms, warm metallic reflections, and crisp editorial typography.',
-    deliverables: ['3D Modeling', 'Photoreal Rendering', 'Brand System'],
-    year: '2026',
-    col1Images: [
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055723_5ceda0b8-d9c2-4665-b2e3-83ba19ba76d1.png&w=1280&q=85',
-    ],
-    col2Image:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055753_adc5dcbd-a8e6-49c0-b43a-9b030d835cea.png&w=1280&q=85',
+    id: 'git',
+    name: 'GitQuest',
+    category: 'Interactive learning',
+    description: 'A hands-on Git learning game with a simulated terminal and a visual commit history.',
+    contribution: 'I built the terminal practice flow and commit graph so beginners can experiment with Git commands safely.',
+    stack: ['React', 'TypeScript', 'Vite'],
+    demo: 'https://gitquest-three.vercel.app/',
   },
   {
-    number: '03',
-    category: 'Client',
-    name: 'Solaris Digital',
-    summary:
-      'Motion-first product showcase and bespoke 3D environmental scenes crafted to elevate Solaris Digital across flagship campaigns.',
-    deliverables: ['Motion Design', 'Product Visualization', 'Web Experience'],
-    year: '2026',
-    col1Images: [
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055759_963cfb0b-4bd1-4b0f-9d0a-09bd6cf95b2f.png&w=1280&q=85',
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_060108_438f781a-9846-4dcc-89ab-c4e6cb830f5b.png&w=1280&q=85',
-    ],
-    col2Image:
-      'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055818_9d062121-ad7e-46b9-999a-1a6a692ef1ee.png&w=1280&q=85',
+    id: 'repo',
+    name: 'RepoMind',
+    category: 'Developer tools',
+    description: 'A repository explorer for getting oriented in an unfamiliar codebase.',
+    contribution: 'I built the file explorer and architecture view, with a backend connection for AI-assisted code explanations.',
+    stack: ['TypeScript', 'Backend API'],
+    demo: 'https://repomind-gamma.vercel.app/',
+  },
+  {
+    id: 'intern',
+    name: 'MicroIntern',
+    category: 'Marketplace demo',
+    description: 'A demo marketplace for students to explore short project briefs and application flows.',
+    contribution: 'I implemented responsive layouts and fixed direct-link refresh behaviour. Listings and organisations use sample data.',
+    stack: ['React', 'TypeScript', 'Vite', 'Firebase'],
+    demo: 'https://microintern-azure.vercel.app/',
   },
 ];
