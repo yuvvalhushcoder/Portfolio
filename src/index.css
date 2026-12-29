@@ -158,3 +158,10 @@ h2 { font-size: clamp(36px, 5vw, 66px); margin-top: 9px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+.visual-ghost { background: linear-gradient(125deg, #31285b, #153b47); }
+@media (min-width: 701px) {
+  .project-card:has(.visual-ghost) { grid-column: 1 / -1; flex-direction: row; }
+  .visual-ghost { flex: 0 0 40%; height: auto; align-items: center; padding: 24px; border-bottom: none; }
+  .visual-ghost .schematic { height: 180px; max-width: 400px; border-radius: 12px; }
+}

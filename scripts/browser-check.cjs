@@ -37,7 +37,7 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
       }
       await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Projects' }).click();
       assert.equal(new URL(page.url()).hash, '#projects');
-      assert.equal(await page.locator('.project-card').count(), 4);
+      assert.equal(await page.locator('.project-card').count(), 5);
       for (const link of await page.locator('a[href^="#"]').all()) {
         const href = await link.getAttribute('href');
         assert.equal(await page.locator(href).count(), 1, 'missing target ' + href);

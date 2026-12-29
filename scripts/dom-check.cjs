@@ -19,7 +19,7 @@ const wait = () => new Promise(resolve => setTimeout(resolve, 30));
   const doc = window.document;
   assert.equal(doc.querySelectorAll('h1').length, 1);
   assert.equal(doc.querySelectorAll('main').length, 1);
-  assert.equal(doc.querySelectorAll('.project-card').length, 4);
+  assert.equal(doc.querySelectorAll('.project-card').length, 5);
   assert.equal(doc.querySelectorAll('.skill-card').length, 4);
   for (const link of doc.querySelectorAll('a[href^="#"]')) {
     assert.ok(doc.getElementById(link.getAttribute('href').slice(1)), 'Missing target ' + link.getAttribute('href'));
@@ -35,6 +35,6 @@ const wait = () => new Promise(resolve => setTimeout(resolve, 30));
   doc.querySelector('#primary-nav a').click(); await wait();
   assert.equal(menu.getAttribute('aria-expanded'), 'false');
   assert.deepEqual(errors, []);
-  console.log('PASS: rendered structure, 4 projects, 4 skill groups, anchors, demo merge/reset, menu toggle, no DOM errors');
+  console.log('PASS: rendered structure, 5 projects, 4 skill groups, anchors, demo merge/reset, menu toggle, no DOM errors');
   window.close();
 })().catch(error => { console.error(error); window.close(); process.exitCode = 1; });

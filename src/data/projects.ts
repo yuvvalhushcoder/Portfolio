@@ -1,4 +1,4 @@
-export type ProjectKind = 'grind' | 'git' | 'repo' | 'intern';
+export type ProjectKind = 'grind' | 'git' | 'repo' | 'intern' | 'ghost';
 
 export interface Project {
   id: ProjectKind;
@@ -46,5 +46,14 @@ export const projects: Project[] = [
     contribution: 'I implemented responsive layouts and fixed direct-link refresh behaviour. Listings and organisations use sample data.',
     stack: ['React', 'TypeScript', 'Vite', 'Firebase'],
     demo: 'https://microintern-azure.vercel.app/',
+  },
+  {
+    id: 'ghost',
+    name: 'GhostMode',
+    category: 'Career exploration',
+    description: 'Compare two career paths side by side, explore a roadmap for each and track the skills you want to build.',
+    contribution: 'I built the comparison view and connected Google sign-in through Supabase so visitors can try the app as guests or return to a personal workspace.',
+    stack: ['Next.js', 'TypeScript', 'Supabase'],
+    demo: 'https://ghostmode-nine.vercel.app/',
   },
 ];
